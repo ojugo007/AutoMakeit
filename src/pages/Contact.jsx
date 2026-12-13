@@ -12,8 +12,8 @@ import { useSendMessage } from "@/hooks/useSiteData"
 import Seo from "@/components/common/Seo"
 
 
-const initial = { name: "", email: "", message: "", website: "" }
-
+// const initial = { name: "", email: "", message: "", website: "" }
+const initial = { name: "", email: "", message: "", website: "", from: "automakeit" }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
 const next = [
@@ -50,16 +50,16 @@ const Contact = () => {
 
     // Honeypot: real visitors never see or fill this field.
     if (values.website) return
-
+    console.log(values)
     const errs = validate()
     setErrors(errs)
     if (Object.keys(errs).length) return
-
     mutation.mutate(
       {
         name: values.name.trim(),
         email: values.email.trim(),
         message: values.message.trim(),
+        from: values.from,
       },
       {
         onSuccess: () => {
